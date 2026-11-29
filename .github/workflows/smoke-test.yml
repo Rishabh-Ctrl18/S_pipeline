@@ -59,8 +59,27 @@ jobs:
           cp renders/smoke.mp4 "$GITHUB_WORKSPACE/smoke.mp4"
           ffprobe -v error -show_entries format=duration -of csv=p=0 renders/smoke.mp4
 
-      - name: Keep the video
+      - name: Fix the black first frame
+        run: |
+          set -e
+          cd ~/faceless-shorts/smoke
+          ffmpeg -loglevel error -y -ss 1.0 -i renders/smoke.mp4 -frames:v 1 /tmp/cover.png
+          ffmpeg -loglevel error -y -i renders/smoke.mp4 -i /tmp/cover.png \
+            -filter_complex "[0:v][1:v]overlay=enable='lt(t,0.1)'" \
+            -c:v libx264 -preset veryfast -crf 22 -pix_fmt yuv420p -c:a copy \
+            -movflags +faststart renders/final.mp4
+
+      - name: Add the Follow-for-more end card
+        run: |
+          set -e
+          pip install pillow
+          sudo apt-get install -y fonts-dejavu-core
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          python3 tools/endcard.py ~/faceless-shorts/smoke/renders/final.mp4 "$GITHUB_WORKSPACE/out" smoke
+          ls -la "$GITHUB_WORKSPACE/out"
+
+      - name: Keep the videos
         uses: actions/upload-artifact@v4
         with:
           name: smoke-video
-          path: smoke.mp4
+          path: out/*.mp4
