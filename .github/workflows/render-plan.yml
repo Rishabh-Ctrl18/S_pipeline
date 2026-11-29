@@ -1,0 +1,54 @@
+name: Render a plan (no posting)
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: 'Plan file in the repo'
+        required: true
+        default: 'queue/sample-lightning.json'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ffmpeg, fonts and Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install pillow
+
+      - name: Restore model cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.faceless-shorts
+            ~/.cache/huggingface
+          key: faceless-models-v1
+
+      - name: Unpack the render skill
+        run: |
+          mkdir -p ~/skills
+          tar xzf tools/faceless-skill.tgz -C ~/skills
+
+      - name: Set up render tools
+        run: bash ~/skills/faceless-shorts/scripts/setup.sh
+
+      - name: Render the plan
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: python3 tools/build_from_plan.py "${{ github.event.inputs.plan }}" out
+
+      - name: Keep the results
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered
+          path: out/*
