@@ -5,8 +5,12 @@ from fastmcp import Client
 from fastmcp.client.transports import StreamableHttpTransport
 
 YT_CONN = '029728f3-07f8-87a2-884e-7d24378f2a14'
+TOKEN = os.environ.get('ZAPIER_MCP_TOKEN', '').strip()
+if not TOKEN:
+    print('FAIL: ZAPIER_MCP_TOKEN is empty. In GitHub open Settings > Secrets and variables > Actions and check that a REPOSITORY secret named exactly ZAPIER_MCP_TOKEN exists and holds the token.')
+    sys.exit(1)
 transport = StreamableHttpTransport('https://mcp.zapier.com/api/v1/connect',
-                                    headers={'Authorization': 'Bearer ' + os.environ['ZAPIER_MCP_TOKEN']})
+                                    headers={'Authorization': 'Bearer ' + TOKEN})
 
 def text_of(res):
     out = []
