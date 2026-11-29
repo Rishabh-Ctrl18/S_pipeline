@@ -1,0 +1,127 @@
+name: Daily Short
+on:
+  schedule:
+    - cron: '10 2 * * *'
+    - cron: '40 6 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check = test Zapier only, render = make the next video only, post = make and publish it'
+        type: choice
+        options:
+          - check
+          - render
+          - post
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-daily
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.AUTO_POST == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MODE: ${{ github.event.inputs.mode || 'post' }}
+      ZAPIER_MCP_TOKEN: ${{ secrets.ZAPIER_MCP_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Python packages
+        run: pip install pillow fastmcp
+
+      - name: Check the Zapier connection
+        if: ${{ env.MODE == 'check' }}
+        run: python3 tools/zapier_check.py
+
+      - name: Pick the next plan
+        id: pick
+        if: ${{ env.MODE != 'check' }}
+        run: |
+          PLAN=$(python3 tools/pick_plan.py)
+          echo "plan=$PLAN" >> "$GITHUB_OUTPUT"
+          if [ -z "$PLAN" ]; then echo "The queue is empty, nothing to do."; else echo "Next plan: $PLAN"; fi
+
+      - name: Install ffmpeg and fonts
+        if: ${{ env.MODE != 'check' && steps.pick.outputs.plan != '' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Restore model cache
+        if: ${{ env.MODE != 'check' && steps.pick.outputs.plan != '' }}
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.faceless-shorts
+            ~/.cache/huggingface
+          key: faceless-models-v1
+
+      - name: Unpack the render skill
+        if: ${{ env.MODE != 'check' && steps.pick.outputs.plan != '' }}
+        run: |
+          mkdir -p ~/skills
+          tar xzf tools/faceless-skill.tgz -C ~/skills
+
+      - name: Set up render tools
+        if: ${{ env.MODE != 'check' && steps.pick.outputs.plan != '' }}
+        run: bash ~/skills/faceless-shorts/scripts/setup.sh
+
+      - name: Render the plan
+        if: ${{ env.MODE != 'check' && steps.pick.outputs.plan != '' }}
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: python3 tools/build_from_plan.py "${{ steps.pick.outputs.plan }}" out
+
+      - name: Publish the videos to the media branch
+        if: ${{ env.MODE == 'post' && steps.pick.outputs.plan != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          mkdir -p /tmp/media
+          cp out/*.mp4 /tmp/media/
+          cd /tmp/media
+          git init -q -b media
+          git config user.name 'Shorts bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git add -A
+          git commit -qm "media for this run"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" media
+
+      - name: Post to YouTube, Instagram and Facebook
+        id: post
+        if: ${{ env.MODE == 'post' && steps.pick.outputs.plan != '' }}
+        run: python3 tools/post_plan.py "${{ steps.pick.outputs.plan }}" out
+
+      - name: Move the plan to done and log it
+        if: ${{ steps.post.outputs.any_success == 'true' }}
+        run: |
+          set -e
+          PLAN="${{ steps.pick.outputs.plan }}"
+          git config user.name 'Shorts bot'
+          git config user.email 'bot@users.noreply.github.com'
+          mkdir -p done
+          python3 tools/log_post.py "$PLAN" out/post_result.json
+          git mv "$PLAN" "done/$(basename "$PLAN")"
+          git add log done queue
+          git commit -m "Posted $(basename "$PLAN")"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin main && break || sleep 5; done
+
+      - name: Keep the results
+        if: ${{ always() && steps.pick.outputs.plan != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered
+          path: out/*
+          retention-days: 3
