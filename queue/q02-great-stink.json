@@ -1,0 +1,22 @@
+{
+ "slug": "great-stink",
+ "title": "The Smell That Forced London to Build Sewers #shorts",
+ "topic": "The Great Stink of London, 1858",
+ "format": "story",
+ "style": "Paper Atlas",
+ "description": "In the summer of 1858, London's river smelled so bad that Parliament rushed a law through in 18 days to build a new sewer system. The story of the Great Stink, told through a made-up clerk named Tom.",
+ "tags": ["great stink", "london history", "bazalgette", "victorian london", "history facts"],
+ "sources": ["Museum of London, How Bazalgette built London's first super sewer: curtains soaked in chloride of lime, bill law in 18 days, 1,100 miles of drains feeding 82 miles of sewers", "London Museum, The Great Stink of 1858: hot summer, windows closed, curtains soaked, law passed in 18 days", "Royal Museums Greenwich, Dickens and the Great Stink: Queen Victoria held her nose crossing the river at Deptford, curtains soaked, bill law in 18 days", "Boing Boing (2026): about 3 million Londoners flushing into the Thames, 1,100 miles of sewers, 318 million bricks, system still operates today", "Tom is an invented illustrative character, not a real person"],
+ "lines": [
+  {"text": "Bro, meet Tom, a made-up clerk working beside the Thames in London in eighteen fifty-eight.", "caps": "*BRO, | meet *Tom, | a made-up clerk | beside the *Thames | in London, | *1858", "scene": {"type": "title", "text": "LONDON, 1858", "sub": "MEET TOM (A MADE-UP CLERK)", "bg": "warm", "icon": "sun"}},
+  {"text": "It is a brutally hot summer, and three million Londoners flush everything straight into the river.", "caps": "a *brutally hot summer | three *million Londoners | flush everything | into the *river", "scene": {"type": "list", "items": ["HOT SUMMER", "3 MILLION LONDONERS", "SEWAGE INTO THE THAMES"], "bg": "warm"}},
+  {"text": "The river bakes in the heat, and the smell becomes unbearable.", "caps": "the river *bakes | the smell becomes *unbearable", "scene": {"type": "stat", "value": "THE GREAT STINK", "label": "SUMMER OF 1858", "bg": "warm"}},
+  {"text": "Parliament can't escape it either, so the windows get curtains soaked in chloride of lime.", "caps": "*Parliament can't escape it | curtains soaked in | *chloride of *lime", "scene": {"type": "steps", "items": ["SOAK CURTAINS IN CHLORIDE OF LIME", "HANG THEM ON THE WINDOWS"], "bg": "parchment"}},
+  {"text": "That fails, and Tom, like the MPs, holds a handkerchief to his nose. So cooked.", "caps": "that *fails, | Tom holds a *handkerchief | to his *nose. | so *cooked.", "scene": {"type": "stat", "value": "DID IT WORK?", "label": "NOPE", "bg": "parchment", "icon": "cross"}},
+  {"text": "Queen Victoria reportedly even cuts a river trip short because of the smell.", "caps": "Queen *Victoria | cuts a river *trip short | because of the *smell", "scene": {"type": "list", "items": ["QUEEN VICTORIA", "CUT A RIVER TRIP SHORT"], "bg": "sky", "icon": "cloud"}},
+  {"text": "So lawmakers finally panic, and a bill to build new sewers passes in just eighteen days.", "caps": "lawmakers *panic, | a bill for new *sewers | passes in *18 days", "scene": {"type": "timeline", "points": ["DAY 1", "DAY 6", "DAY 12", "DAY 18"], "label": "NEW SEWER LAW PASSED", "bg": "parchment"}},
+  {"text": "Engineer Joseph Bazalgette then builds eleven hundred miles of street sewers, using over three hundred million bricks.", "caps": "engineer *Bazalgette | builds *1,100 miles | of street *sewers, | over *300 million bricks", "scene": {"type": "stat", "value": "1,100 MILES", "label": "OF STREET SEWERS", "bg": "parchment", "icon": "check"}},
+  {"text": "And here's the wild part: that system still works in London today.", "caps": "the wild part: | it *still works | in London *today", "scene": {"type": "stat", "value": "STILL WORKS", "label": "IN LONDON TODAY", "bg": "sky", "icon": "check"}},
+  {"text": "So bro, never say a bad smell can't change history.", "caps": "so *bro, | a bad *smell | can *change | *history", "scene": {"type": "seal", "text": "S", "label": "A SMELL CHANGED HISTORY", "bg": "parchment"}}
+ ]
+}
