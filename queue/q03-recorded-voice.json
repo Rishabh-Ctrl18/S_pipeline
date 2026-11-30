@@ -1,0 +1,21 @@
+{
+ "slug": "recorded-voice",
+ "title": "Why Does Your Recorded Voice Sound So Different? #shorts",
+ "topic": "Why your recorded voice sounds different (bone vs air conduction)",
+ "format": "fact",
+ "style": "Paper Atlas",
+ "description": "When you talk, you hear your voice through the air and through your skull bones. A recording only catches the air version, so it sounds higher and thinner. Here is why.",
+ "tags": ["your voice", "bone conduction", "human body facts", "science facts", "why does my voice sound different"],
+ "sources": ["PopSci / The Conversation: air conduction versus bone conduction, bone conduction boosts low frequencies, recordings sound higher and thinner", "JAIST study, Journal of Speech, Language, and Hearing Research (2020): bone-conducted speech transmission", "IFLScience citing the University of Tokyo: bone and air transmission, voice seems deeper with fingers pressed into the ears"],
+ "lines": [
+  {"text": "Bro, why does your voice sound so weird on a recording?", "caps": "*BRO, | why does your *voice | sound so *weird | on a *recording?", "scene": {"type": "question", "text": "WHY SO WEIRD?", "bg": "warm"}},
+  {"text": "Because when you talk, you hear yourself two ways at once.", "caps": "when you *talk, | you hear yourself | *two ways | at *once.", "scene": {"type": "list", "items": ["WAY 1: THROUGH AIR", "WAY 2: THROUGH BONE"], "bg": "warm"}},
+  {"text": "Sound travels through the air into your ears, like everyone else hears it.", "caps": "sound travels through the *air | into your *ears, | like everyone else", "scene": {"type": "steps", "items": ["VOICE LEAVES YOUR MOUTH", "TRAVELS THROUGH THE AIR", "REACHES EVERYONE'S EARS"], "bg": "warm"}},
+  {"text": "Your voice also vibrates through your skull bones to your inner ear.", "caps": "your voice also *vibrates | through your *skull bones | to your inner *ear.", "scene": {"type": "steps", "items": ["VOICE VIBRATES YOUR SKULL", "BONE CARRIES IT TO THE INNER EAR"], "bg": "warm"}},
+  {"text": "Bone boosts low sounds, so inside your head your voice sounds deeper.", "caps": "*bone boosts low sounds, | so inside your *head | your voice sounds *deeper.", "scene": {"type": "stat", "value": "BONE = DEEPER", "label": "LOW SOUNDS BOOSTED", "bg": "warm"}},
+  {"text": "A recording only catches the air version, so lowkey it sounds higher and thinner.", "caps": "a recording catches *only air, | so *lowkey | it sounds *higher | and *thinner.", "scene": {"type": "stat", "value": "AIR ONLY", "label": "HIGHER AND THINNER", "bg": "warm"}},
+  {"text": "And that version is much closer to what everyone else hears.", "caps": "that version is *closer | to what *everyone else | *hears.", "scene": {"type": "list", "items": ["THE RECORDING", "IS CLOSER TO WHAT OTHERS HEAR"], "bg": "warm"}},
+  {"text": "Press your fingers into your ears while talking and it gets even deeper.", "caps": "*press your fingers | into your *ears | while talking | it gets even *deeper.", "scene": {"type": "steps", "items": ["PRESS FINGERS INTO YOUR EARS", "KEEP TALKING", "HEAR IT GET DEEPER"], "bg": "warm", "icon": "check"}},
+  {"text": "So bro, your recorded voice isn't weird, it's just the one others hear.", "caps": "so *bro, | your recorded voice | isn't *weird, | it's the one *others hear.", "scene": {"type": "seal", "text": "V", "label": "NOT WEIRD, JUST AIR ONLY", "bg": "warm"}}
+ ]
+}
