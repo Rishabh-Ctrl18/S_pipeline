@@ -1,0 +1,21 @@
+{
+ "slug": "venus-day-year",
+ "title": "A Day on Venus Is Longer Than Its Year #shorts",
+ "topic": "Venus: a day longer than a year",
+ "format": "fact",
+ "style": "Paper Atlas",
+ "description": "On Venus, one full spin takes 243 Earth days, but one trip around the sun takes only 225. Here is why a day on Venus is longer than its year.",
+ "tags": ["venus", "space facts", "solar system", "planets", "science facts"],
+ "sources": ["NASA Space Place, All About Venus: a day lasts 243 Earth days, a year 225 Earth days, the sun rises in the west", "ESA Venus Express blog: surface about 465 C, noon to noon about 117 Earth days", "Britannica, Venus: rotation 243 Earth days retrograde, mean solar day about 116.8 Earth days", "Lead melts at about 327 C (standard reference value)"],
+ "lines": [
+  {"text": "Bro, on Venus, one day lasts longer than one whole year.", "caps": "*BRO, | on *Venus, | one day lasts *longer | than one whole *year.", "scene": {"type": "title", "text": "VENUS", "sub": "A DAY LONGER THAN A YEAR", "bg": "night", "icon": "star"}},
+  {"text": "Wait, what? One full spin takes two hundred forty-three Earth days.", "caps": "wait, *what? | one full *spin | takes *243 | *Earth days.", "scene": {"type": "stat", "value": "243 EARTH DAYS", "label": "ONE FULL SPIN", "bg": "night"}},
+  {"text": "But its trip around the sun takes only two hundred twenty-five.", "caps": "but its trip around the *sun | takes only *225", "scene": {"type": "bars", "label": "DAY VS YEAR", "items": [{"label": "ONE DAY (ONE SPIN)", "value": 243}, {"label": "ONE YEAR (ONE ORBIT)", "value": 225}], "unit": "EARTH DAYS", "bg": "night"}},
+  {"text": "So yes, a day is longer than a year. No cap.", "caps": "so yes, a *day | is *longer | than a *year. | no *cap.", "scene": {"type": "stat", "value": "DAY > YEAR", "label": "REALLY", "bg": "night", "icon": "check"}},
+  {"text": "And since it spins backwards, the sun rises in the west.", "caps": "and since it spins *backwards, | the sun rises | in the *west.", "scene": {"type": "list", "items": ["SPINS BACKWARDS", "SUN RISES IN THE WEST"], "bg": "sky", "icon": "sun"}},
+  {"text": "One sunrise to the next takes about one hundred seventeen Earth days.", "caps": "one *sunrise | to the next | takes about *117 | *Earth days.", "scene": {"type": "stat", "value": "117 DAYS", "label": "SUNRISE TO SUNRISE", "bg": "sky", "icon": "sun"}},
+  {"text": "Scientists are still not sure why it spins like this.", "caps": "scientists are still *not sure | why it spins *like this.", "scene": {"type": "question", "text": "WHY? NOT SURE YET", "bg": "night"}},
+  {"text": "Meanwhile, the surface is so hot it could melt lead, it's giving oven.", "caps": "meanwhile, the *surface | is so *hot | it could melt *lead, | it's giving *oven.", "scene": {"type": "bars", "label": "TEMPERATURE", "items": [{"label": "LEAD MELTS", "value": 327}, {"label": "VENUS SURFACE", "value": 465}], "unit": "DEGREES C", "bg": "warm", "icon": "sun"}},
+  {"text": "So bro, next time your day feels long, remember Venus has you beat.", "caps": "so *bro, | next time your *day feels long, | remember *Venus | has you *beat.", "scene": {"type": "seal", "text": "V", "label": "DAY LONGER THAN YEAR", "bg": "night"}}
+ ]
+}
